@@ -1,10 +1,9 @@
 {% set name = "libopensubdiv" %}
 {% set version = "3_7_0" %}
-{% set version_conda = version.replace('_', ".") %}
 
 package:
   name: {{ name }}
-  version: {{ version_conda }}
+  version: {{ version.replace('_', ".") }}
 
 source:
   - url: https://github.com/PixarAnimationStudios/OpenSubdiv/archive/v{{ version }}.tar.gz
@@ -14,7 +13,7 @@ source:
       - enable_shared_library_on_windows.patch
 
 build:
-  number: 1
+  number: 0
   # SONAME is x.x.x
   run_exports:
     - {{ pin_subpackage(name, max_pin='x.x.x') }}
@@ -24,7 +23,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib('c') }}
     - {{ compiler('cxx') }}
-    - ninja
+    - ninja-base
     - cmake
   host:
     - libgl-devel  # [linux]
@@ -48,10 +47,22 @@ test:
     - test -f ${PREFIX}/include/opensubdiv/osd/mtlPatchShaderSource.h  # [osx]
 
 about:
-  home: https://github.com/PixarAnimationStudios/OpenSubdiv
-  license: Pixar
-  license_file: LICENSE.txt
+  home: https://www.opensubdiv.org
+  license: LicenseRef-Tomorrow-Open-Source-Technology-License-1.0
+  license_family: Other
+  license_file:
+    - LICENSE.txt
+    - NOTICE.txt
   summary: An Open-Source subdivision surface library.
+  description: |
+    OpenSubdiv is a set of open source libraries that implement high performance subdivision surface (subdiv) evaluation
+    on massively parallel CPU and GPU architectures. This code path is optimized for drawing deforming surfaces with
+    static topology at interactive framerates.
+
+    OpenSubdiv is an API ready to be integrated into 3rd party digital content creation tools. It is not an application,
+    nor a tool that can be used directly to create digital assets.
+  doc_url: https://www.opensubdiv.org
+  dev_url: https://github.com/PixarAnimationStudios/OpenSubdiv
 
 extra:
   feedstock-name: opensubdiv
